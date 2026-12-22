@@ -2,27 +2,18 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 /**
- * Brand logo: calligraphic wordmark (Great Vibes, self-hosted via next/font),
- * a gradient pen-nib icon, and a small tag line pill.
+ * Brand logo: calligraphic wordmark (Great Vibes, self-hosted via next/font) with a small pen nib.
+ * Use tone="light" on dark backgrounds such as the footer.
  */
-export function Logo({ size = "md" }: { size?: "md" | "sm" }) {
+export function Logo({ size = "md", tone = "dark" }: { size?: "md" | "sm"; tone?: "dark" | "light" }) {
   const word = size === "sm" ? "text-[1.7rem]" : "text-[1.95rem] sm:text-[2.15rem]";
   const nib = size === "sm" ? 18 : 22;
   return (
-    <Link href="/" aria-label={`${siteConfig.name} home`} className="group inline-flex flex-col items-start leading-none">
-      <span className="flex items-end">
-        <span
-          className={`font-logo ${word} bg-gradient-to-r from-accent via-brand-mid to-brand-end -mt-2 bg-clip-text pb-1 pl-0.5 pr-1 pt-2 leading-[1.2] text-transparent`}
-        >
-          {siteConfig.name}
-        </span>
-        <PenNib size={nib} gradientId={`logo-nib-${size}`} />
+    <Link href="/" aria-label={`${siteConfig.name} home`} className="group inline-flex items-end leading-none">
+      <span className={`font-logo ${word} pb-1 pl-0.5 pr-1 pt-1 leading-[1.2] ${tone === "light" ? "text-white" : "text-ink"}`}>
+        {siteConfig.name}
       </span>
-      <span className="-mt-1 ml-[22%] inline-flex items-center gap-1 rounded-full border border-coral-line bg-coral-soft px-2 py-[2px] text-[9px] font-semibold uppercase tracking-[0.14em] text-coral-ink">
-        <span aria-hidden="true">✦</span>
-        Copy &amp; Paste Fonts
-        <span aria-hidden="true">✦</span>
-      </span>
+      <PenNib size={nib} gradientId={`logo-nib-${size}-${tone}`} />
     </Link>
   );
 }
@@ -38,9 +29,9 @@ function PenNib({ size, gradientId }: { size: number; gradientId: string }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0f766e" />
-          <stop offset="0.55" stopColor="#0e7490" />
-          <stop offset="1" stopColor="#1d4ed8" />
+          <stop offset="0" stopColor="#4c1fb8" />
+          <stop offset="0.55" stopColor="#7c3aed" />
+          <stop offset="1" stopColor="#db2777" />
         </linearGradient>
       </defs>
       {/* Nib tilted as if writing */}
@@ -50,7 +41,7 @@ function PenNib({ size, gradientId }: { size: number; gradientId: string }) {
         <circle cx="12" cy="10.6" r="1.6" fill="#fff" />
       </g>
       {/* Sparkle */}
-      <path d="M20.5 1.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#e4572e" />
+      <path d="M20.5 1.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#fdd86b" />
     </svg>
   );
 }

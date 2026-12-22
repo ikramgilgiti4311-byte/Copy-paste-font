@@ -1,21 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1f2328;
-  --color-ink-soft: #4b5563;
-  --color-line: #e5e7eb;
+  --color-ink: #261a5c; /* deep indigo: headings and body text */
+  --color-ink-soft: #4a4470;
+  --color-line: #e4dcf7;
   --color-paper: #ffffff;
-  --color-mist: #f6f7f9;
-  /* Brand palette "Lagoon & Coral" — change colors here only. */
-  --color-accent: #0f766e; /* deep teal: buttons, links, active states */
-  --color-accent-hover: #115e59;
-  --color-accent-soft: #e6f4f1;
-  --color-brand-mid: #0e7490; /* cyan: middle of brand gradient */
-  --color-brand-end: #1d4ed8; /* blue: end of brand gradient */
-  --color-coral: #e4572e; /* warm pop: hearts, sparkles, icons */
-  --color-coral-soft: #fff1ec;
-  --color-coral-line: #fdcfbf;
-  --color-coral-ink: #a8381a; /* coral text on light backgrounds (AA contrast) */
+  --color-mist: #f5f1fe;
+  /* Brand palette "Lavender & Sun" — change colors here only. */
+  --color-accent: #4c1fb8; /* violet: buttons, links, active states */
+  --color-accent-hover: #3d1896;
+  --color-accent-soft: #ede7fe;
+  --color-brand-mid: #7c3aed; /* purple: middle of brand gradient */
+  --color-brand-end: #db2777; /* pink: end of brand gradient */
+  --color-coral: #db2777; /* pink pop: hearts, sparkles, icons */
+  --color-coral-soft: #fdf2f8;
+  --color-coral-line: #fbcfe8;
+  --color-coral-ink: #9d174d; /* pink text on light backgrounds (AA contrast) */
+  /* Homepage color bands. */
+  --color-lavender: #eae3fd;
+  --color-sun: #fdd86b;
+  --color-blush: #f9a8d4;
+  --color-blush-soft: #fce7f3;
+  --color-night: #24145e; /* footer */
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

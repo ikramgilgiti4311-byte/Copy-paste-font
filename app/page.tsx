@@ -1,17 +1,29 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Type, Zap } from "lucide-react";
-import { ExamplesGrid } from "@/components/examples-grid";
 import { Faq } from "@/components/faq";
-import { FontGenerator } from "@/components/font-generator";
+import { CopyChip } from "@/components/home/copy-chip";
+import { AllStyles, HeroInput, HeroPreview, HomeTextProvider } from "@/components/home/home-text";
 import { JsonLd } from "@/components/json-ld";
 import { PageLinks } from "@/components/page-links";
 import { homeFaqs, homeImages, homeSamples } from "@/data/home";
 import { platformPages, stylePages } from "@/data/pages";
 import { pageMetadata, webApplicationJsonLd, webPageJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
-import { FONT_STYLES } from "@/lib/styles";
+import { FONT_STYLES, convertWith, getStyle } from "@/lib/styles";
+
+const HERO_PLACEHOLDER = "Good vibes only";
+
+/** Styles shown as live previews next to the hero text box. */
+const HERO_STYLES = [
+  { id: "bold-script", label: "Bold Cursive" },
+  { id: "bold-sans", label: "Bold Sans" },
+  { id: "bold-fraktur", label: "Bold Gothic" },
+  { id: "circled", label: "Bubble" },
+  { id: "bold-italic-serif", label: "Bold Italic" },
+  { id: "fullwidth", label: "Wide" },
+  { id: "monospace", label: "Typewriter" },
+];
 
 const TITLE = `Copy and Paste Fonts – 80+ Cool Font Styles | ${siteConfig.name}`;
 const DESCRIPTION =
@@ -31,59 +43,113 @@ export default function HomePage() {
         })}
       />
 
-      <section className="bg-gradient-to-br from-accent-soft via-white to-sky-50">
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pt-14">
-          <div className="text-center">
-            <h1 className="font-display text-[2.6rem] leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-              Copy and Paste{" "}
-              <span className="bg-gradient-to-r from-accent via-brand-mid to-brand-end bg-clip-text text-transparent">
-                Fonts
-              </span>
-            </h1>
-            <p className="mt-2 text-balance font-display text-lg text-ink-soft sm:mt-4 sm:text-2xl">
-              Free Font Styles for Bios, Captions &amp; Chats
-            </p>
-            <p className="mx-auto mt-3 hidden max-w-2xl leading-relaxed text-ink-soft sm:block sm:text-lg">
-              Type once and get {FONT_STYLES.length} font styles you can copy and paste anywhere: Instagram, TikTok,
-              Discord, WhatsApp and more.
-            </p>
-            <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-6 sm:gap-3" aria-label="Highlights">
-              <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-sm sm:px-5 sm:py-2.5 sm:text-sm">
-                <Type size={15} aria-hidden className="text-accent" />
-                <span className="text-accent">{FONT_STYLES.length}</span> Font Styles
-              </li>
-              <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-sm sm:px-5 sm:py-2.5 sm:text-sm">
-                <BadgeCheck size={15} aria-hidden className="text-accent" />
-                <span className="text-accent">100%</span> Free
-              </li>
-              <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-sm sm:px-5 sm:py-2.5 sm:text-sm">
-                <Zap size={15} aria-hidden className="text-coral" />
-                Instant Copy
-              </li>
+      <HomeTextProvider>
+        <section className="bg-lavender">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-8 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
+            <div className="lg:pt-6">
+              <h1 className="text-[2.9rem] font-medium leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+                Copy and Paste Fonts
+              </h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+                Type once and get {FONT_STYLES.length} font styles you can copy and paste anywhere: Instagram, TikTok,
+                Discord, WhatsApp and more.
+              </p>
+              <HeroInput placeholder={HERO_PLACEHOLDER} />
+            </div>
+            <div>
+              <HeroPreview items={HERO_STYLES} placeholder={HERO_PLACEHOLDER} />
+              <a
+                href="#all-styles"
+                className="mt-4 inline-block text-sm font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
+              >
+                See all {FONT_STYLES.length} font styles
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="quick-heading" className="bg-sun">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <h2 id="quick-heading" className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+              Just need something quick?
+            </h2>
+            <p className="mt-2 text-ink">Tap one of these to copy it.</p>
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {homeSamples.map((s) => {
+                const output = convertWith(s.styleId, s.text);
+                return (
+                  <li key={s.label + s.styleId}>
+                    <CopyChip text={output} label={`Copy "${s.text}" in ${getStyle(s.styleId)?.name ?? s.label} style`} />
+                  </li>
+                );
+              })}
             </ul>
           </div>
-          <div className="mt-5 sm:mt-8">
-            <FontGenerator placeholder="Type your text here" autoFocus inputLabel="Type text to convert into fonts" />
+        </section>
+
+        <section aria-labelledby="posting-heading" className="bg-blush">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <h2 id="posting-heading" className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+              Where are you posting?
+            </h2>
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {platformPages.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/${p.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2 text-base font-medium text-ink shadow-sm transition-colors hover:bg-ink hover:text-white"
+                  >
+                    {p.navLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="all-styles" aria-labelledby="all-styles-heading" className="scroll-mt-16 bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <h2 id="all-styles-heading" className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+              All {FONT_STYLES.length} font styles
+            </h2>
+            <p className="mt-2 text-ink-soft">
+              Everything you type above appears here too. Pick a category or scroll, then tap Copy.
+            </p>
+            <AllStyles placeholder={HERO_PLACEHOLDER} />
+          </div>
+        </section>
+      </HomeTextProvider>
+
+      <section aria-labelledby="what-heading" className="bg-lavender">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 sm:px-6 md:grid-cols-[1fr_1.3fr] md:gap-12">
+          <h2 id="what-heading" className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            What are copy and paste fonts?
+          </h2>
+          <div className="space-y-4 leading-relaxed text-ink-soft">
+            <p>
+              Copy and paste fonts are stylish versions of ordinary letters, like <strong className="text-ink">𝐛𝐨𝐥𝐝</strong>,
+              𝒸𝓊𝓇𝓈𝒾𝓋𝑒, 𝔤𝔬𝔱𝔥𝔦𝔠 or ⓑⓤⓑⓑⓛⓔ, that you can paste into places where you normally can&apos;t pick a
+              font: Instagram bios, TikTok captions, Discord nicknames, game chat and text messages.
+            </p>
+            <p>
+              They aren&apos;t fonts in the usual sense. Each styled letter is a separate character from the{" "}
+              <a
+                href="https://home.unicode.org/"
+                rel="noopener"
+                target="_blank"
+                className="text-accent underline underline-offset-4"
+              >
+                Unicode standard
+              </a>
+              , the system every modern device uses to represent text. That&apos;s why they survive copying and
+              pasting: you&apos;re pasting different characters, not formatting.
+            </p>
           </div>
         </div>
       </section>
 
       <div className="cv-auto mx-auto max-w-4xl px-4 sm:px-6">
         <div className="prose-content">
-          <h2>What are copy and paste fonts?</h2>
-          <p>
-            Copy and paste fonts are stylish versions of ordinary letters, like <strong>𝐛𝐨𝐥𝐝</strong>, 𝒸𝓊𝓇𝓈𝒾𝓋𝑒,
-            𝔤𝔬𝔱𝔥𝔦𝔠 or ⓑⓤⓑⓑⓛⓔ, that you can paste into places where you normally can&apos;t pick a font: Instagram
-            bios, TikTok captions, Discord nicknames, game chat and text messages.
-          </p>
-          <p>
-            They aren&apos;t fonts in the usual sense. Each styled letter is a separate character from the{" "}
-            <a href="https://home.unicode.org/" rel="noopener" target="_blank">
-              Unicode standard
-            </a>
-            , the system every modern device uses to represent text. That&apos;s why they survive copying and pasting:
-            you&apos;re pasting different characters, not formatting.
-          </p>
           <Image
             {...homeImages.styles}
             alt={homeImages.styles.alt}
@@ -146,14 +212,6 @@ export default function HomePage() {
             little different on an iPhone, an Android phone and a Windows PC.
           </p>
         </div>
-
-        <section aria-labelledby="samples-heading" className="mt-12">
-          <h2 id="samples-heading" className="text-2xl font-bold tracking-tight">
-            Ready-to-copy font samples
-          </h2>
-          <p className="mt-2 text-ink-soft">Just need something quick? Copy one of these.</p>
-          <ExamplesGrid items={homeSamples} />
-        </section>
 
         <div className="prose-content">
           <h2>Where do copy and paste fonts work?</h2>

@@ -16,21 +16,21 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#ffffff",
-          color: "#1f2328",
+          background: "#eae3fd",
+          color: "#261a5c",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", fontSize: 36, fontWeight: 700 }}>
-          Copy<span style={{ color: "#0f766e" }}>Font</span>Style
+          Copy<span style={{ color: "#4c1fb8" }}>Font</span>Style
         </div>
         <div style={{ display: "flex", fontSize: 84, fontWeight: 800, marginTop: 24, letterSpacing: -2 }}>
           Copy and Paste Fonts
         </div>
-        <div style={{ display: "flex", fontSize: 36, color: "#4b5563", marginTop: 20 }}>
+        <div style={{ display: "flex", fontSize: 36, color: "#4a4470", marginTop: 20 }}>
           Type once. Get 80+ font styles for bios, captions and chats.
         </div>
-        <div style={{ display: "flex", marginTop: 48, height: 12, width: 160, background: "#0f766e", borderRadius: 6 }} />
+        <div style={{ display: "flex", marginTop: 48, height: 12, width: 160, background: "#4c1fb8", borderRadius: 6 }} />
       </div>
     ),
     size,

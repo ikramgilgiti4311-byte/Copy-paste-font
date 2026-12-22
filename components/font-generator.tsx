@@ -17,6 +17,11 @@ interface FontGeneratorProps {
   /** Focus the input on load (desktop pointers only, so mobile keyboards don't pop up). */
   autoFocus?: boolean;
   inputLabel?: string;
+  /**
+   * Text typed somewhere else on the page (the homepage hero). When given, the generator
+   * hides its own text box and converts this text instead.
+   */
+  text?: string;
 }
 
 interface Result {
@@ -33,7 +38,9 @@ export function FontGenerator({
   placeholder = "Type your text here",
   autoFocus = false,
   inputLabel = "Type or paste your text",
+  text,
 }: FontGeneratorProps) {
+  const external = text !== undefined;
   const inputId = useId();
   const hintId = useId();
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -55,15 +62,17 @@ export function FontGenerator({
   const styles = useMemo(() => getStyles(styleIds), [idsKey]);
   const hasZalgo = styles.some((s) => s.id === "zalgo");
 
-  useEffect(() => {
-    if (!autoFocus) return;
-    if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
-  }, [autoFocus]);
+  const value = text ?? input;
 
   useEffect(() => {
-    const t = setTimeout(() => setDebounced(input), DEBOUNCE_MS);
+    if (!autoFocus || external) return;
+    if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
+  }, [autoFocus, external]);
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(value), DEBOUNCE_MS);
     return () => clearTimeout(t);
-  }, [input]);
+  }, [value]);
 
   const source = debounced.trim() ? debounced : placeholder;
   const usingPlaceholder = !debounced.trim();
@@ -136,7 +145,10 @@ export function FontGenerator({
 
   return (
     <div>
+      {(!external || hasZalgo) && (
       <div className="rounded-2xl border border-line bg-white p-3 shadow-sm sm:p-4">
+        {!external && (
+        <>
         <label htmlFor={inputId} className="sr-only">
           {inputLabel}
         </label>
@@ -178,9 +190,11 @@ export function FontGenerator({
             {input.length}/{siteConfig.maxInputLength} characters
           </span>
         </div>
+        </>
+        )}
 
         {hasZalgo && (
-          <fieldset className="mt-3 flex flex-wrap items-center gap-2 px-1">
+          <fieldset className={`${external ? "" : "mt-3 "}flex flex-wrap items-center gap-2 px-1`}>
             <legend className="sr-only">Glitch intensity</legend>
             <span className="text-sm font-medium text-ink" aria-hidden>
               Glitch intensity:
@@ -206,6 +220,7 @@ export function FontGenerator({
           </fieldset>
         )}
       </div>
+      )}
 
       <div className="sr-only" aria-live="polite" role="status">
         {announcement}
