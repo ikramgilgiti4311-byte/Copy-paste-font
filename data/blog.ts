@@ -254,6 +254,198 @@ export const instagramCaptionGroups: CaptionGroup[] = [
 
 export const instagramCaptionCount = instagramCaptionGroups.reduce((n, g) => n + g.captions.length, 0);
 
+/**
+ * Bio lists for /blog/instagram-bio-fonts. Kept as data so tests can check the headline count
+ * against the real number of bios and that every bio fits Instagram's 150-character limit.
+ */
+export const instagramBioGroups: CaptionGroup[] = [
+  {
+    id: "short-bios",
+    heading: "Short Instagram bios",
+    intro: "A few words that say a lot. They leave room for a link or a line about what you do.",
+    captions: [
+      "Living, learning, growing.",
+      "Coffee first, then the world.",
+      "Probably outside.",
+      "Making memories, one day at a time.",
+      "Here for the good stuff.",
+      "Simple, but significant.",
+      "Work in progress.",
+      "Not for everyone, and that's okay.",
+      "Collecting sunsets and stories.",
+      "Dreamer with a to-do list.",
+      "Kind heart, fierce mind.",
+      "Less perfection, more authenticity.",
+    ],
+  },
+  {
+    id: "aesthetic-bios",
+    heading: "Aesthetic Instagram bios",
+    intro: "Soft, dreamy lines that look lovely in cursive or small caps.",
+    captions: [
+      "✧ chasing golden hours ✧",
+      { text: "soft soul, wild heart", style: "bold-script" },
+      "☾ moon child ☽",
+      "lost in daydreams & coffee shops",
+      { text: "slow living, deep breathing", style: "tiny-caps" },
+      "made of stardust and late-night thoughts",
+      "⋆ calm mind, warm heart ⋆",
+      "❀ blooming quietly ❀",
+      "vintage soul in a modern world",
+      { text: "dreaming in film photos", style: "italic-sans" },
+      "sea breeze & soft playlists",
+      "finding beauty in ordinary days",
+    ],
+  },
+  {
+    id: "cute-bios",
+    heading: "Cute Instagram bios",
+    captions: [
+      "♡ spreading good vibes only ♡",
+      "Sweeter than cotton candy.",
+      "Powered by snacks and smiles.",
+      "Small human, big heart.",
+      "Professional hugger.",
+      "Collector of cute mugs.",
+      "Sunshine mixed with a little hurricane.",
+      { text: "little miss sunshine", style: "circled" },
+      "Cats, coffee and cozy blankets.",
+      "Bubble tea enthusiast.",
+      "Happy heart, happy life.",
+      "Smiling is my favorite exercise.",
+    ],
+  },
+  {
+    id: "funny-bios",
+    heading: "Funny Instagram bios",
+    captions: [
+      "Professional nap taker.",
+      "I followed my dreams. They led me back to bed.",
+      "Fluent in sarcasm and memes.",
+      "Here to pet your dog.",
+      "My diet starts tomorrow. Every day.",
+      "Probably thinking about food.",
+      "Just a human who needs more sleep.",
+      "Instagram is my diary, but with filters.",
+      "Out of order until coffee.",
+      "Expert at starting things.",
+      "Running late since birth.",
+      "Part-time genius, full-time snacker.",
+    ],
+  },
+  {
+    id: "attitude-bios",
+    heading: "Attitude and confident Instagram bios",
+    captions: [
+      { text: "Born to stand out.", style: "bold-sans" },
+      "I'm not for everyone.",
+      "Quiet, but deadly focused.",
+      "Self-made and still making.",
+      "Hustle in silence.",
+      "My life, my rules.",
+      "Too busy building my dreams.",
+      "Allergic to average.",
+      "Writing my own story.",
+      "Proof that hard work pays.",
+      "Kindness is my strength, not my weakness.",
+      "Leveling up quietly.",
+    ],
+  },
+  {
+    id: "girls-bios",
+    heading: "Instagram bios for girls",
+    captions: [
+      "Girl with a vision and a plan.",
+      "She believed she could, so she did.",
+      "Pretty in pink, powerful in mind.",
+      "Princess by day, boss by night.",
+      "Lipstick, laughter and lots of coffee.",
+      { text: "queen of my own world", style: "bold-script" },
+      "Brave, bold and a little bit wild.",
+      "Small-town girl with big-city dreams.",
+      "Strong women lift each other up.",
+      "Sugar, spice and everything nice.",
+      "Glitter on my heart, fire in my soul.",
+      "Living my fairytale, one chapter at a time.",
+    ],
+  },
+  {
+    id: "boys-bios",
+    heading: "Instagram bios for boys",
+    captions: [
+      "Gym. Grind. Repeat.",
+      { text: "Born to win.", style: "bold-fraktur" },
+      "Gamer by night, dreamer by day.",
+      "Football, friends and family.",
+      "Chasing goals, not people.",
+      "Car lover and coffee addict.",
+      "Built from struggles.",
+      "Calm mind, strong heart.",
+      "Living life one level at a time.",
+      "King of my own story.",
+      "Too focused to fall behind.",
+      "Simple guy, big dreams.",
+    ],
+  },
+  {
+    id: "travel-bios",
+    heading: "Travel Instagram bios",
+    captions: [
+      "Passport full, heart fuller.",
+      "Exploring one city at a time.",
+      "Wanderlust and city dust.",
+      "Next stop: everywhere.",
+      "Living out of a suitcase.",
+      "Mountains over malls.",
+      "Beach hair, don't care.",
+      "Born to travel, forced to work.",
+      "Collecting stamps, not things.",
+      "Sunsets around the world.",
+      "Catch flights, not feelings.",
+      "Home is where my backpack is.",
+    ],
+  },
+  {
+    id: "business-bios",
+    heading: "Instagram bios for creators and small businesses",
+    intro: "Say what you do and what people should do next. Keep the words people search for in plain text.",
+    captions: [
+      "Handmade with love | DM to order",
+      "Content creator | Coffee lover | Dreamer",
+      "Helping you look and feel your best",
+      "Photographer capturing real moments",
+      "Baking happiness daily | Orders open",
+      "Fitness coach | Your progress is my goal",
+      "Small business, big heart",
+      "Turning ideas into art",
+      "New drops every Friday",
+      "Makeup artist | Bookings in DM",
+      "Digital creator sharing daily tips",
+      "Shop the link below ⇣",
+    ],
+  },
+  {
+    id: "quote-bios",
+    heading: "Meaningful quote bios for Instagram",
+    captions: [
+      "Be the energy you want to attract.",
+      "Every day is a second chance.",
+      "Progress over perfection.",
+      "Do what makes your soul shine.",
+      "Stars can't shine without darkness.",
+      "Choose kindness, always.",
+      "The best is yet to come.",
+      "Dream big, start small.",
+      "Inhale courage, exhale fear.",
+      "Bloom where you are planted.",
+      "Happiness is homemade.",
+      "Fall seven times, stand up eight.",
+    ],
+  },
+];
+
+export const instagramBioCount = instagramBioGroups.reduce((n, g) => n + g.captions.length, 0);
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "instagram-captions",
@@ -348,6 +540,56 @@ export const blogPosts: BlogPost[] = [
         question: "Why does my fancy text look different on another phone?",
         answer:
           "Each phone draws Unicode symbols with its own system font. The style stays the same, but small details can look a little different.",
+      },
+    ],
+  },
+  {
+    slug: "instagram-bio-fonts",
+    title: "Instagram Bio Fonts: 120 Bio Ideas to Copy and Paste",
+    description:
+      "120 Instagram bio ideas in fancy fonts, ready to copy and paste. Aesthetic, cute, funny and attitude bios, plus how to change the font in your Instagram bio.",
+    h1: "Instagram Bio Fonts: 120 Bio Ideas to Copy and Paste",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    author: "david",
+    image: {
+      src: "/blog/instagram-bio-fonts.png",
+      width: 1672,
+      height: 941,
+      alt: "120 Instagram bio fonts to copy and paste: a phone showing an Instagram profile with a cursive name and bio lines in different fonts, surrounded by bubbles reading Cute, Funny, Aesthetic and Bold.",
+    },
+    excerpt:
+      "Aesthetic, cute, funny, attitude and business bios, each shown in a fancy font you can copy with one tap.",
+    faqs: [
+      {
+        question: "How do I change the font in my Instagram bio?",
+        answer:
+          "Instagram has no font setting for bios. Type your bio into a font generator like CopyFontStyle, copy the style you like, then go to Edit Profile and paste it into the Bio field.",
+      },
+      {
+        question: "What is the best font for an Instagram bio?",
+        answer:
+          "Bold sans and small caps are the easiest to read at Instagram's small bio size. Cursive looks great for one short line or your name, but a whole bio in thin script can be hard to read.",
+      },
+      {
+        question: "How many characters can an Instagram bio have?",
+        answer:
+          "At the time of writing, Instagram bios allow 150 characters. Fancy letters and symbols can count as more than one character, so paste your bio and check Instagram's counter before saving.",
+      },
+      {
+        question: "Why do some fonts show as boxes in my bio?",
+        answer:
+          "The phone viewing your profile doesn't have a symbol for that character. Bold, italic, small caps and cursive work on almost every device; rarer styles are more likely to show as boxes.",
+      },
+      {
+        question: "Can I use fancy fonts in my Instagram username?",
+        answer:
+          "No. Usernames only allow normal letters, numbers, periods and underscores. You can use fancy fonts in your Name field and your bio instead.",
+      },
+      {
+        question: "Will fancy fonts hurt how people find me on Instagram?",
+        answer:
+          "They can. Search matches plain letters, so a styled word may not be found. Keep your real name, your niche and your city in plain text, and style only the decorative parts.",
       },
     ],
   },

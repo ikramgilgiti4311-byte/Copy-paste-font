@@ -58,6 +58,7 @@ export const platformPages: FontPage[] = [
           "Small caps and bold sans tend to look tidy at Instagram's small bio font size; thin script can look faint.",
           "Line breaks are preserved when you paste, which helps separate sections.",
         ],
+        note: "Need ideas? Browse our [120 Instagram bio ideas in fancy fonts](/blog/instagram-bio-fonts).",
       },
     ],
     examples: [

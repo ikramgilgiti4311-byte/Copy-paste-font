@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { CopyAndPasteFontsGuideClosing, CopyAndPasteFontsGuidePost } from "./posts/copy-and-paste-fonts-guide";
+import { InstagramBioFontsClosing, InstagramBioFontsPost } from "./posts/instagram-bio-fonts";
 import { InstagramCaptionsClosing, InstagramCaptionsPost } from "./posts/instagram-captions";
 
 export interface PostContent {
@@ -17,5 +18,9 @@ export const postContent: Record<string, PostContent> = {
   "copy-and-paste-fonts-iphone-android-pc": {
     Body: CopyAndPasteFontsGuidePost,
     closing: { heading: "Final thoughts", Content: CopyAndPasteFontsGuideClosing },
+  },
+  "instagram-bio-fonts": {
+    Body: InstagramBioFontsPost,
+    closing: { heading: "Update your bio today", Content: InstagramBioFontsClosing },
   },
 };

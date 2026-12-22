@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { blogPosts, formatPostDate, instagramCaptionCount, instagramCaptionGroups } from "@/data/blog";
+import {
+  blogPosts,
+  formatPostDate,
+  instagramBioCount,
+  instagramBioGroups,
+  instagramCaptionCount,
+  instagramCaptionGroups,
+} from "@/data/blog";
 import { authors, getAuthor } from "@/data/authors";
 import {
   CAPTION_FONT_OPTIONS,
@@ -90,5 +97,39 @@ describe("instagram captions post", () => {
     expect(new Set(all).size).toBe(all.length);
     const ids = instagramCaptionGroups.map((g) => g.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("instagram bio fonts post", () => {
+  const post = blogPosts.find((p) => p.slug === "instagram-bio-fonts")!;
+  const all = instagramBioGroups.flatMap((g) => g.captions);
+  const mixed = assignMixedStyles(all);
+
+  it("headline number matches the real bio count", () => {
+    expect(post.h1).toContain(`${instagramBioCount} Bio Ideas`);
+    expect(post.title).toContain(`${instagramBioCount} Bio Ideas`);
+    expect(post.description.startsWith(`${instagramBioCount} `)).toBe(true);
+  });
+
+  it("stores every bio as plain words that fit Instagram's 150-character limit when styled", () => {
+    all.forEach((c, i) => {
+      expect(captionText(c)).not.toMatch(/[\u{1D400}-\u{1D7FF}Ⓐ-ⓩᴀ-ᴫꜰ-ꟿ]/u);
+      // Instagram counts UTF-16 code units; styled letters use two each.
+      expect(styleCaption(c, mixed[i], "mixed").length, captionText(c)).toBeLessThanOrEqual(150);
+      expect(getStyle(mixed[i]), mixed[i]).toBeDefined();
+    });
+  });
+
+  it("gives neighboring bios different fonts in Mixed mode", () => {
+    for (let i = 1; i < mixed.length; i++) expect(mixed[i], `bio ${i}`).not.toBe(mixed[i - 1]);
+  });
+
+  it("has no duplicate bios, no group ids shared with the captions post, and no bio reused as a caption", () => {
+    const bios = all.map(captionText);
+    expect(new Set(bios).size).toBe(bios.length);
+    const ids = [...instagramBioGroups, ...instagramCaptionGroups].map((g) => g.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const captions = new Set(instagramCaptionGroups.flatMap((g) => g.captions.map(captionText)));
+    for (const b of bios) expect(captions.has(b), b).toBe(false);
   });
 });
