@@ -35,8 +35,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
-  // Google Search Console ownership verification (public token, safe to commit).
-  verification: { google: "TDPcveFpfEHQyliskjtVlbn6ccil5pt81IlN9rD6dco" },
+  // Google Search Console ownership verification (public tokens, safe to commit). One per verified account.
+  verification: {
+    google: ["TDPcveFpfEHQyliskjtVlbn6ccil5pt81IlN9rD6dco", "jP-HGBFAb5CPF2GwOGyUUmgt1_lMrQ0BXsmHKyikpd4"],
+  },
 };
 
 export const viewport: Viewport = {
