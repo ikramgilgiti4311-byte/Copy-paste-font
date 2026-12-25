@@ -6,6 +6,8 @@ import {
   instagramBioGroups,
   instagramCaptionCount,
   instagramCaptionGroups,
+  pubgNameCount,
+  pubgNameGroups,
 } from "@/data/blog";
 import { authors, getAuthor } from "@/data/authors";
 import {
@@ -131,5 +133,35 @@ describe("instagram bio fonts post", () => {
     expect(new Set(ids).size).toBe(ids.length);
     const captions = new Set(instagramCaptionGroups.flatMap((g) => g.captions.map(captionText)));
     for (const b of bios) expect(captions.has(b), b).toBe(false);
+  });
+});
+
+describe("pubg names post", () => {
+  const post = blogPosts.find((p) => p.slug === "pubg-names")!;
+  const all = pubgNameGroups.flatMap((g) => g.captions);
+  const mixed = assignMixedStyles(all);
+
+  it("headline number matches the real name count", () => {
+    expect(post.h1.startsWith(`${pubgNameCount} `)).toBe(true);
+    expect(post.title.startsWith(`${pubgNameCount} `)).toBe(true);
+    expect(post.description.startsWith(`${pubgNameCount} `)).toBe(true);
+  });
+
+  it("stores every name as plain letters within PUBG Mobile's 14-character limit", () => {
+    all.forEach((c, i) => {
+      const plain = captionText(c);
+      expect(plain).not.toMatch(/[\u{1D400}-\u{1D7FF}Ⓐ-ⓩᴀ-ᴫꜰ-ꟿ]/u);
+      // Styling swaps letters one for one, so the visible length stays the same.
+      expect([...plain].length, plain).toBeLessThanOrEqual(14);
+      expect(getStyle(mixed[i]), mixed[i]).toBeDefined();
+    });
+  });
+
+  it("gives neighboring names different fonts in Mixed mode and has no duplicates", () => {
+    for (let i = 1; i < mixed.length; i++) expect(mixed[i], `name ${i}`).not.toBe(mixed[i - 1]);
+    const names = all.map(captionText);
+    expect(new Set(names).size).toBe(names.length);
+    const ids = [...pubgNameGroups, ...instagramBioGroups, ...instagramCaptionGroups].map((g) => g.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

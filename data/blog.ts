@@ -446,6 +446,180 @@ export const instagramBioGroups: CaptionGroup[] = [
 
 export const instagramBioCount = instagramBioGroups.reduce((n, g) => n + g.captions.length, 0);
 
+/**
+ * Name lists for /blog/pubg-names. Kept as data so tests can check the headline count and that
+ * every name stays within PUBG Mobile's name length (14 characters at the time of writing).
+ */
+export const pubgNameGroups: CaptionGroup[] = [
+  {
+    id: "cool-names",
+    heading: "Cool PUBG names",
+    intro: "Strong, simple names that look great in bold or gothic letters.",
+    captions: [
+      { text: "Shadow Hunter", style: "bold-fraktur" },
+      "Night Wolf",
+      "Ghost Walker",
+      "Dark Falcon",
+      "Iron Storm",
+      "Blaze Runner",
+      "Frost Bite",
+      "Toxic Strike",
+      "Thunder Fang",
+      "Rogue Spirit",
+    ],
+  },
+  {
+    id: "symbol-names",
+    heading: "Stylish PUBG names with symbols",
+    intro: "Symbols like ꧁꧂, 亗 and ☠ frame your name. Test them in the rename box, since not every symbol is accepted.",
+    captions: [
+      { text: "꧁Ghost꧂", style: "bold-script" },
+      "亗Rex亗",
+      "×͜×Savage",
+      "么Sniper么",
+      "꧁༺Legend༻꧂",
+      "☠Reaper☠",
+      "★Phantom★",
+      "彡Storm彡",
+      "『Hunter』",
+      "⚔Warrior⚔",
+    ],
+  },
+  {
+    id: "boys-names",
+    heading: "PUBG names for boys",
+    captions: [
+      "King Slayer",
+      "Alpha Boy",
+      "Lone Wolf",
+      "Mr Savage",
+      "Beast Mode",
+      "Captain Rush",
+      "Boss Hunter",
+      "Bad Boy",
+      "Rocky Rider",
+      "Danger Boy",
+    ],
+  },
+  {
+    id: "girls-names",
+    heading: "PUBG names for girls",
+    captions: [
+      "Queen Bee",
+      "Pink Sniper",
+      "Angel Rush",
+      "Miss Deadly",
+      "Lady Ghost",
+      { text: "Bullet Queen", style: "bold-script" },
+      "Cherry Bomb",
+      "Princess Ace",
+      "Wild Rose",
+      "Sweet Venom",
+    ],
+  },
+  {
+    id: "pro-names",
+    heading: "Pro PUBG names",
+    intro: "For players who drop hot and play for the win.",
+    captions: [
+      "Headshot King",
+      "One Tap",
+      "Clutch Master",
+      "Rush Gamer",
+      "Zone Hunter",
+      "Silent Killer",
+      "Final Circle",
+      "No Mercy",
+      "Chicken Hunter",
+      "Pro Looter",
+    ],
+  },
+  {
+    id: "funny-names",
+    heading: "Funny PUBG names",
+    captions: [
+      "Noob Master",
+      "Pan Warrior",
+      "Lag Master",
+      "Camper Uncle",
+      "Loot Goblin",
+      "Bush Ninja",
+      "Frying Pan",
+      "Ping 999",
+      "Bot Slayer",
+      "Lucky Noob",
+    ],
+  },
+  {
+    id: "clan-names",
+    heading: "PUBG clan and squad names",
+    intro: "Names for your clan or squad chat. Clan names have their own limits, so check the length in game.",
+    captions: [
+      "Death Squad",
+      "Night Raiders",
+      "Royal Snipers",
+      "Alpha Legion",
+      "Toxic Gang",
+      "Ghost Army",
+      "Iron Wolves",
+      "Black Hawks",
+      "Red Devils",
+      "Storm Riders",
+    ],
+  },
+  {
+    id: "short-names",
+    heading: "Short PUBG names",
+    intro: "Short names leave room for symbols and are easy for teammates to call out.",
+    captions: [
+      { text: "Ace", style: "circled" },
+      "Zed",
+      "Fury",
+      "Nova",
+      "Hex",
+      "Jinx",
+      "Kai",
+      "Blitz",
+      "Onyx",
+      "Zero",
+    ],
+  },
+  {
+    id: "attitude-names",
+    heading: "Attitude PUBG names",
+    captions: [
+      { text: "Born To Win", style: "bold-sans" },
+      "Never Quit",
+      "Fear Me",
+      "Not Your Bot",
+      "Too Good",
+      "Unstoppable",
+      "Rule Breaker",
+      "Stay Dead",
+      "Respect Me",
+      "Game Over",
+    ],
+  },
+  {
+    id: "aesthetic-names",
+    heading: "Aesthetic and cute PUBG names",
+    captions: [
+      "Moon Light",
+      "Star Dust",
+      { text: "Soft Bullet", style: "tiny-caps" },
+      "Cotton Candy",
+      "Velvet Sky",
+      "Neon Dream",
+      "Lunar Ace",
+      "Pixel Heart",
+      "Blue Moon",
+      "Honey Shot",
+    ],
+  },
+];
+
+export const pubgNameCount = pubgNameGroups.reduce((n, g) => n + g.captions.length, 0);
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "instagram-captions",
@@ -590,6 +764,56 @@ export const blogPosts: BlogPost[] = [
         question: "Will fancy fonts hurt how people find me on Instagram?",
         answer:
           "They can. Search matches plain letters, so a styled word may not be found. Keep your real name, your niche and your city in plain text, and style only the decorative parts.",
+      },
+    ],
+  },
+  {
+    slug: "pubg-names",
+    title: "100 Stylish PUBG Names and Fonts to Copy and Paste",
+    description:
+      "100 stylish PUBG names in fancy fonts, ready to copy and paste. Cool, pro, funny, girls, boys and clan names, plus symbols and how to change your PUBG name.",
+    h1: "100 Stylish PUBG Names and Fonts to Copy and Paste",
+    datePublished: "2026-12-25",
+    dateModified: "2026-12-25",
+    author: "david",
+    image: {
+      src: "/blog/pubg-names.png",
+      width: 1672,
+      height: 941,
+      alt: "100 stylish PUBG names and fonts to copy and paste: a phone showing a list of player names in gothic, cursive, bold and symbol styles, surrounded by bubbles reading Cool, Pro, Funny and Stylish.",
+    },
+    excerpt:
+      "Cool, pro, funny and clan names for PUBG Mobile, each shown in a fancy font or with symbols you can copy with one tap.",
+    faqs: [
+      {
+        question: "How do I get a stylish name in PUBG Mobile?",
+        answer:
+          "Copy a styled name from this page, or type your own into the CopyFontStyle generator and copy a style. Then use a Rename Card in PUBG Mobile and paste the name into the box.",
+      },
+      {
+        question: "How many characters can a PUBG Mobile name have?",
+        answer:
+          "At the time of writing, PUBG Mobile names can be up to 14 characters. Symbols and some fancy letters may count as more than one, so paste your name and check whether the game accepts it.",
+      },
+      {
+        question: "Why won't PUBG accept my fancy name?",
+        answer:
+          "The game blocks some Unicode characters, and names that are too long. Try a different style, remove a symbol, or use a shorter name. Bold, small caps and simple symbols like ★ are the most likely to work.",
+      },
+      {
+        question: "How do I change my name in PUBG Mobile?",
+        answer:
+          "You need a Rename Card. Open your Inventory, find the Rename Card, tap Use, paste your new name and confirm. Rename Cards come from events, the shop and some rewards.",
+      },
+      {
+        question: "Can I use fancy fonts in PUBG: BATTLEGROUNDS on PC?",
+        answer:
+          "Usually not. The PC version has much stricter rules for names and generally accepts only plain letters, numbers and a few symbols. Fancy fonts work best in PUBG Mobile names, clan names and chat.",
+      },
+      {
+        question: "Can I use these names in other games?",
+        answer:
+          "Yes. Free Fire, Call of Duty Mobile and many other games accept some Unicode names too, but each game has its own rules. Paste the name and check whether it's accepted before you spend a rename item.",
       },
     ],
   },

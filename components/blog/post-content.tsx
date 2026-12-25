@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { CopyAndPasteFontsGuideClosing, CopyAndPasteFontsGuidePost } from "./posts/copy-and-paste-fonts-guide";
 import { InstagramBioFontsClosing, InstagramBioFontsPost } from "./posts/instagram-bio-fonts";
 import { InstagramCaptionsClosing, InstagramCaptionsPost } from "./posts/instagram-captions";
+import { PubgNamesClosing, PubgNamesPost } from "./posts/pubg-names";
 
 export interface PostContent {
   Body: ComponentType;
@@ -22,5 +23,9 @@ export const postContent: Record<string, PostContent> = {
   "instagram-bio-fonts": {
     Body: InstagramBioFontsPost,
     closing: { heading: "Update your bio today", Content: InstagramBioFontsClosing },
+  },
+  "pubg-names": {
+    Body: PubgNamesPost,
+    closing: { heading: "Pick your name and drop in", Content: PubgNamesClosing },
   },
 };
